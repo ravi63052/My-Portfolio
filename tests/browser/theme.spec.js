@@ -21,7 +21,7 @@ test('system theme, accessible toggle, persisted selection and themed WebGL', as
   await page.emulateMedia({ colorScheme: 'light' });
   await page.emulateMedia({ colorScheme: 'dark' });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await page.getByRole('link', { name: 'Hire Me' }).click();
+  await page.locator('.navigation a[href="#contact"]').click();
   await expect(page).toHaveURL(/#contact$/);
   await expect(page.locator('.world-layer canvas')).toHaveAttribute('data-scene', 'contact');
   await toggle.click();
@@ -39,7 +39,7 @@ test('both palettes across every section, responsive header and case studies', a
   const toggle = page.getByRole('button', { name: 'Dark theme', exact: true });
   for (const theme of ['dark', 'light']) {
     if (theme === 'light') await toggle.click();
-    for (const id of ['home', 'about', 'skills', 'projects', 'journey', 'contact']) {
+    for (const id of ['home', 'about', 'experience', 'skills', 'projects', 'journey', 'contact']) {
       await page.locator(`#${id}`).scrollIntoViewIfNeeded();
       await page.waitForTimeout(250);
       if (id === 'skills') await expect(page.locator('.skills-canvas canvas')).toHaveAttribute('data-theme', theme);
@@ -53,7 +53,7 @@ test('both palettes across every section, responsive header and case studies', a
       const brand = await page.locator('.brand').boundingBox();
       expect(header.x).toBeGreaterThan(brand.x + brand.width);
       expect(header.x + header.width).toBeLessThanOrEqual(width);
-      for (const id of ['home', 'about', 'skills', 'projects', 'journey', 'contact']) {
+      for (const id of ['home', 'about', 'experience', 'skills', 'projects', 'journey', 'contact']) {
         await page.locator(`#${id}`).scrollIntoViewIfNeeded();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       }
@@ -74,9 +74,17 @@ test('both palettes across every section, responsive header and case studies', a
   }
   await page.setViewportSize({ width: 320, height: 740 });
   await page.getByRole('button', { name: 'Open navigation' }).click();
+  await page.context().route('https://mail.google.com/**', route => route.fulfill({ body: 'Compose' }));
+  const opened = page.waitForEvent('popup');
   await page.getByRole('link', { name: 'Hire Me' }).click();
+  const compose = await opened;
+  await compose.waitForLoadState();
+  const destination = new URL(compose.url());
+  expect(destination.origin).toBe('https://mail.google.com');
+  expect(destination.searchParams.get('view')).toBe('cm');
+  expect(destination.searchParams.get('to')).toBe('uduthalaravigoud4@gmail.com');
+  await compose.close();
   await expect(page.locator('.navigation')).toBeHidden();
-  await expect(page).toHaveURL(/#contact$/);
   expect(errors).toEqual([]);
 });
 

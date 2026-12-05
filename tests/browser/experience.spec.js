@@ -39,7 +39,7 @@ test('desktop WebGL story, pins, skills, case studies, contact and resume', asyn
   await page.waitForTimeout(1500);
   await page.getByRole('button', { name: 'Currently learning', exact: true }).click();
   await expect(page.locator('.skill-detail-title')).toContainText('CURRENTLY LEARNING');
-  await expect(page.locator('.skill-tags')).toContainText('Spring Boot');
+  await expect(page.locator('.skill-tags')).toContainText('Angular');
   await expect(page.locator('.skills-canvas canvas')).toHaveAttribute('data-scene', 'universe');
   const skillsCopy = await page.locator('.skills-copy').boundingBox();
   const skillsVisual = await page.locator('.skills-visual').boundingBox();
@@ -118,7 +118,7 @@ test('mobile navigation, reduced motion, overflow and direct case-study refresh'
   await expect(page.getByRole('button', { name: 'Open navigation' })).toHaveAttribute('aria-expanded', 'false');
   for (const width of [320, 390, 768, 1024]) {
     await page.setViewportSize({ width, height: 844 });
-    for (const id of ['home', 'about', 'skills', 'projects', 'journey', 'contact']) {
+    for (const id of ['home', 'about', 'experience', 'skills', 'projects', 'journey', 'contact']) {
       await page.locator(`#${id}`).scrollIntoViewIfNeeded();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     }
@@ -179,8 +179,8 @@ test('3D skill objects remain selectable and aligned with reduced motion', async
   await page.mouse.move(x, y);
   await expect(page.locator('.skill-tooltip')).toHaveText('Java');
   await page.mouse.click(x, y);
-  await expect(page.locator('.skill-detail h3')).toHaveText('Languages & tools');
-  await expect(page.getByRole('button', { name: 'Languages & tools', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.skill-detail h3')).toHaveText('Programming Languages');
+  await expect(page.getByRole('button', { name: 'Programming Languages', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.screenshot({ path: 'tmp/qa/skills-interaction.png' });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('.skills-visual').scrollIntoViewIfNeeded();

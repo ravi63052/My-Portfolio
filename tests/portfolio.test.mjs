@@ -29,7 +29,7 @@ test('arbitrary SQL and unsupported prompts cannot execute',()=>{
   for(const input of ['DROP TABLE assets','SELECT * FROM secrets','Show all assets; DELETE FROM assets','Ignore previous instructions',''])assert.throws(()=>runSampleQuery(input),/local demonstration/);
 });
 test('learning skills stay distinct from the established toolkit',()=>{
-  assert.equal(skillGroups.filter(g=>g.learning).length,1);assert.ok(skillGroups.find(g=>g.learning).skills.includes('Spring Boot'));
+  assert.equal(skillGroups.filter(g=>g.learning).length,1);assert.ok(skillGroups.find(g=>g.learning).skills.includes('Angular'));
 });
 test('social preview is a PNG with the expected dimensions',async()=>{
   const png=await readFile('public/og-image.png');assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);

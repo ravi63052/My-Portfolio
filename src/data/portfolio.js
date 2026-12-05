@@ -3,17 +3,19 @@ export const profile = {
   name: 'Ravi Goud', email: 'uduthalaravigoud4@gmail.com',
   github: 'https://github.com/ravi63052',
   linkedin: 'https://www.linkedin.com/in/ravi-goud-uduthala',
-  location: 'Hyderabad, India', availability: 'Open to conversations',
+  location: 'Hyderabad, India', availability: 'Open to Work',
+  headline: 'Full Stack Developer | Java | Spring Boot | MERN Stack | Generative AI',
   resume: '/resume/Ravi-Goud.pdf',
 };
 
 export const skillGroups = [
-  { name: 'Frontend', mark: '</>', summary: 'Interfaces that feel intuitive, on every screen.', skills: ['HTML', 'CSS', 'JavaScript', 'React.js', 'Responsive Design'] },
-  { name: 'Backend', mark: '{ }', summary: 'Secure APIs and reliable application logic.', skills: ['Node.js', 'Express.js', 'REST APIs', 'JWT Authentication', 'Input Validation'] },
-  { name: 'Databases', mark: 'DB', summary: 'Thoughtful schemas. Useful, efficient queries.', skills: ['MongoDB', 'MySQL', 'SQL', 'Query Optimization'] },
-  { name: 'AI & GenAI', mark: '✳', summary: 'Connecting language models to practical workflows.', skills: ['LLMs', 'OpenAI GPT API', 'Google Gemini API', 'Groq AI', 'Prompt Engineering', 'Structured Output'] },
-  { name: 'Languages & tools', mark: 'git', summary: 'The foundations behind the build.', skills: ['Python', 'JavaScript', 'Java', 'Git', 'GitHub', 'Vercel', 'VS Code'] },
-  { name: 'Currently learning', mark: '+', summary: 'Exploring the next layer, one project at a time.', learning: true, skills: ['Spring Boot', 'RAG', 'LangChain', 'FAISS', 'ChromaDB', 'FastAPI', 'Machine Learning basics'] },
+  { name: "Frontend", skills: ["HTML5","CSS3","React.js","Bootstrap","Tailwind CSS"] },
+  { name: "Backend", skills: ["Spring Boot","Spring MVC","Spring Data JPA","Node.js","Express.js","REST APIs"] },
+  { name: "Databases", skills: ["MySQL","MongoDB"] },
+  { name: "Generative AI", skills: ["LLMs","RAG","Prompt Engineering","Groq API","OpenAI API","Gemini API"] },
+  { name: "Programming Languages", skills: ["Java","Python","JavaScript","SQL"] },
+  { name: "Currently learning", learning: true, skills: ["Angular","PostgreSQL","Playwright with TypeScript","System Design"] },
+  { name: "Tools", skills: ["Git","GitHub","Postman","VS Code","IntelliJ IDEA","Eclipse","Vercel"] },
 ];
 
 export const projects = [
@@ -37,7 +39,7 @@ export const projects = [
     github: 'https://github.com/ravi63052/MediGuide', demo: null,
   },
   {
-    id: 'text-to-sql', title: 'AI Text-to-SQL', fullTitle: 'AI Text-to-SQL Assistant',
+    id: 'text-to-sql', title: 'AI Text-to-SQL Assistant', fullTitle: 'AI Text-to-SQL Assistant',
     category: 'GENERATIVE AI · DATA TOOLS', accent: 'violet',
     description: 'Ask a question in plain English. Follow its journey into validated SQL and readable results.',
     problem: 'Getting an answer from a relational database usually requires knowing both SQL syntax and the underlying schema.',

@@ -283,3 +283,13 @@ h1 { font: 400 clamp(6.2rem, 9.8vw, 9.8rem)/.88 var(--display); letter-spacing: 
   .footer { flex-wrap: wrap; gap: 12px; padding-block: 24px; font-size: .75rem; }
 }
 @media (prefers-reduced-motion: reduce) { .typing-caret { animation: none; opacity: .6; } .tilt-surface { transform: none !important; } .button:hover, .contact-option:hover { transform: none; } }
+.work-status { display: inline-flex; align-items: center; gap: .65rem; }
+.work-status::before { content: ''; width: .55rem; height: .55rem; border-radius: 50%; background: var(--mint); }
+.career-history { padding-block: clamp(55px, 7vw, 100px); }
+.career-entry { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(24px, 5vw, 84px); }
+.career-entry h2 { align-self: start; margin-top: 0; }
+.career-entry .career-dates { color: var(--mint); font-family: var(--display); }
+.career-entry ul { list-style: disc; padding-left: 1.2em; color: var(--muted); line-height: 1.7; }
+.career-entry li + li { margin-top: .35em; }
+.career-entry li::marker { color: var(--mint); }
+@media (max-width: 760px) { .career-entry { grid-template-columns: 1fr; gap: 8px; } }

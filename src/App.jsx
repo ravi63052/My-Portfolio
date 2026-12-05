@@ -3,9 +3,10 @@ import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { profile, projects } from './data/portfolio';
 import { useMedia, useScrollSpy } from './hooks/useExperience';
 import { useStory } from './hooks/useStory';
-import { Socials, VisualBoundary } from './components/Shared';
+import { EmailLink, Socials, VisualBoundary } from './components/Shared';
 import ThemeToggle from './components/ThemeToggle';
 import TypingRole from './components/TypingRole';
+import Experience from './sections/Experience';
 import SceneHost from './components/SceneHost';
 import About from './sections/About';
 import Skills from './sections/Skills';
@@ -17,7 +18,7 @@ import './styles/case-study.css';
 import './styles/theme.css';
 
 const CaseStudy = lazy(() => import('./pages/CaseStudy'));
-const navigation = [['home', 'Home'], ['about', 'About'], ['skills', 'Skills'], ['projects', 'Projects'], ['journey', 'Journey'], ['contact', 'Contact']];
+const navigation = [['home', 'Home'], ['about', 'About'], ['experience', 'Experience'], ['skills', 'Skills'], ['projects', 'Projects'], ['journey', 'Journey'], ['contact', 'Contact']];
 const sectionIds = navigation.map(([id]) => id);
 
 export default function App() {
@@ -71,16 +72,16 @@ export default function App() {
         <a href="#home" className="brand" aria-label="Ravi Goud home"><span className="monogram">RG<span>.</span></span></a>
         <button className="menu-toggle icon-button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-controls="main-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
         <nav id="main-navigation" className={`navigation ${menuOpen ? 'open' : ''}`} aria-label="Main navigation">{navigation.map(([id, label]) => <a key={id} href={`#${id}`} className={active === id ? 'active' : ''} aria-current={active === id ? 'location' : undefined} onClick={() => setMenuOpen(false)}>{label}</a>)}</nav>
-        <div className="nav-actions"><a href="#contact" className="nav-contact" onClick={() => setMenuOpen(false)}>Hire Me<ArrowUpRight size={17} aria-hidden="true"/></a><ThemeToggle/></div>
+        <div className="nav-actions"><EmailLink className="nav-contact" onClick={() => setMenuOpen(false)}>Hire Me<ArrowUpRight size={17} aria-hidden="true"/></EmailLink><ThemeToggle/></div>
       </div>
     </header>
 
     <main id="main">
       <section id="home" className="hero shell">
         <div className="hero-copy">
-          <div className="hero-kicker hero-reveal">FULL STACK DEVELOPMENT &amp; APPLIED AI</div>
+          <div className="hero-kicker hero-reveal"><span className="work-status">{profile.availability}</span></div>
           <h1 aria-label="Ravi Goud"><span className="name-row" aria-hidden="true">{Array.from('Ravi').map((letter, i) => <span key={i} className="name-mask"><span className="name-letter">{letter}</span></span>)}</span><span className="name-row name-mint" aria-hidden="true">{Array.from('Goud.').map((letter, i) => <span key={i} className="name-mask"><span className="name-letter">{letter}</span></span>)}</span></h1>
-          <div className="hero-reveal"><TypingRole reduced={reduced} paused={!!selectedProject}/></div>
+          <div className="hero-reveal"><TypingRole headline={profile.headline} reduced={reduced} paused={!!selectedProject}/></div>
           <p className="hero-description hero-reveal">I build thoughtful web applications and intelligent systems that turn complex ideas into useful digital experiences.</p>
           <div className="hero-actions hero-reveal flex flex-wrap gap-3"><a href="#projects" className="button primary">Explore my work</a><a href="#contact" className="button secondary">Let’s work together</a></div>
           <div className="hero-social hero-reveal"><Socials/></div>
@@ -89,6 +90,7 @@ export default function App() {
         <div className="hero-bottom"><a href="#about"><span className="scroll-line"/>Scroll to explore</a><span>{profile.location}</span><span className="scene-instruction">A workspace in motion. A story in code.</span></div>
       </section>
       <About/>
+      <Experience/>
       <Skills selected={selectedSkill} onSelect={setSelectedSkill} reduced={reduced} paused={!!selectedProject}/>
       <Projects reduced={reduced} paused={!!selectedProject}/>
       <Journey/>

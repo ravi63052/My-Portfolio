@@ -11,7 +11,7 @@ test('every page section, navigation target, project, and case study renders',as
   try{
     const {default:App}=await server.ssrLoadModule('/src/App.jsx');
     const html=renderToString(createElement(App));
-    for(const id of ['home','about','skills','projects','journey','contact']){assert.ok(html.includes(`id="${id}"`),id);assert.ok(html.includes(`href="#${id}"`),id);}
+    for(const id of ['home','about','experience','skills','projects','journey','contact']){assert.ok(html.includes(`id="${id}"`),id);assert.ok(html.includes(`href="#${id}"`),id);}
     assert.equal((html.match(/<h1[ >]/g)||[]).length,1);
     assert.ok(html.includes('8.20'));assert.ok(html.includes('Electronics and Communication Engineering'));
     assert.ok(html.includes('Narayana'));assert.ok(html.includes('Sri Vignana Vardhani'));
